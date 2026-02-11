@@ -19,7 +19,7 @@ Users can upload videos through a web interface, process them with YOLO, and vis
 ## Setup
 
 1. Clone the repository:
-   git clone https://github.com/your-username/your-repository-name.git
+   git clone (https://github.com/varunshirbhayye/Video_Object_Detection.git)
 
 2. Install dependencies:
    pip install -r requirements.txt
