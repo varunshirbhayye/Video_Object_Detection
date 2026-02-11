@@ -1,0 +1,292 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    font-size: 16px;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    /* background: #F6F3C2; */
+    background: #F5F7FA;
+    color: #111827;
+}
+
+.nav {
+    height: 3.75rem; 
+    width: 100%;
+    /* background-color: #91C6BC; */
+    background-color: #323030;
+    color: #FFFFFF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Delius Swash Caps", cursive;
+    font-size: clamp(1.375rem, 4vw, 2.2rem); 
+    font-weight: bold;
+    border-bottom: 1px solid #DADDE1;
+}
+
+
+.bottom {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1.25rem; 
+    padding: clamp(1rem, 4vw, 1.875rem); 
+}
+
+
+.box {
+   
+    width: 30rem;
+    min-height: 18rem; 
+    background: #FFFFFF;
+    border: 1px solid #DADDE1;
+    
+    border-radius: 1.25rem; 
+    display: flex;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+
+}
+
+
+.upload-area {
+    width: 100%;
+    height: 100%;
+    padding: 1.875rem; /* 30px */
+    display: flex;
+    flex-direction: column;
+    background: #F0F2F5;
+    border-radius: 1.25rem;
+    gap: 1.25rem;
+}
+
+.upload-area p {
+    font-size: 1.125rem;
+    
+}
+
+
+.file-row {
+    display: flex;
+    gap: 0.625rem; 
+}
+
+
+#fileName,
+.promptcls {
+    flex: 1;
+    padding: 0.75rem; 
+    border: none;
+    border-radius: 0.625rem; 
+    background: #FFFFFF;
+    color: #111827;
+    border: 1px solid #DADDE1;
+}
+
+#fileName::placeholder,
+.promptcls::placeholder {
+    color:#6B7280;
+}
+
+
+#browseBtn {
+    padding: 0.75rem 1.5rem; 
+    border: none;
+    border-radius: 0.625rem;
+    background:#4B5563;
+    color: white;
+    cursor: pointer;
+}
+
+#browseBtn:hover {
+    background-color: #374151;
+}
+
+
+.common-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.625rem;
+    background: #4B5563;
+    color: white;
+    cursor: pointer;
+    font-size: 0.875rem; 
+}
+
+.common-btn:hover {
+    background-color: #374151;
+}
+
+
+.submit-btn {
+    margin-top: auto;
+    padding: 0.875rem; 
+    background: #4B5563;
+    border: none;
+    border-radius: 0.625rem;
+    cursor: pointer;
+    font-size: 1rem; 
+    color: white;
+}
+
+.submit-btn:hover {
+    background-color: #374151;
+}
+
+
+#progress-box,
+#status {
+    display: none;
+}
+
+#progress-box {
+    width: min(90%, 26.25rem);
+    height: 1.56rem; 
+    background: #ddd;
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563EB, #60A5FA);
+    transition: width 0.4s ease;
+}
+
+#status {
+    font-weight: bold;
+    font-size: 1rem;
+    text-align: center;
+    color: #333;
+}
+
+#results {
+    width: 70%;
+    margin-top: 1.25rem; 
+    text-align: center;
+    overflow-x: auto;
+}
+
+#results table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.94rem; 
+}
+
+#results th,
+#results td {
+    border: 1px solid #ccc;
+    padding: 0.625rem;
+}
+
+#results th {
+    background: #F0F2F5;
+    color:#111827 ;
+}
+
+#results td{
+    background-color: #FFFFFF;
+}
+video {
+    margin-top: 1.25rem;
+    max-width: 100%;
+    border-radius: 0.75rem;
+    border: 3px solid #444;
+}
+
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+}
+
+.modal-content {
+    width: min(92%, 40.625rem); 
+    margin: 15% auto;
+    background: #FFFFFF;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    position: relative;
+    border: 1px solid #DADDE1;
+
+}
+
+.close {
+    position: absolute;
+    top: 0.625rem;
+    right: 0.94rem;
+    font-size: 1.625rem; 
+    cursor: pointer;
+}
+
+
+* {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    cursor: default;
+}
+
+
+input,
+textarea {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+    cursor: text;
+}
+
+
+button {
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+    .box {
+        width: 92%;
+        min-height: 21.25rem; 
+    }
+
+    .upload-area {
+        padding: 1.25rem; 
+    }
+
+    .file-row {
+        flex-direction: column;
+    }
+
+    #browseBtn,
+    .common-btn,
+    .submit-btn {
+        width: 100%;
+    }
+
+    #results table {
+        font-size: 0.875rem;
+    }
+
+    video {
+        width: 100%;
+    }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Object Detection</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Delius+Swash+Caps&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- NAV BAR -->
+    <div class="nav">
+        Video Object Detection
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="bottom">
+
+        <!-- UPLOAD FORM -->
+        <form id="upload-form" method="POST" enctype="multipart/form-data">
+            <div class="box">
+                <div class="upload-area">
+
+                    <p>Please Upload Video Here</p>
+
+                    <div class="file-row">
+                        <input type="text" id="fileName" placeholder="No file selected" readonly>
+                        <input type="file" id="videoInput" name="video" accept="video/*" hidden>
+                        <button id="browseBtn" type="button">Browse</button>
+                    </div>
+
+                    <p>Enter Object to Detect</p>
+                    <input type="text" class="promptcls" name="prompt" placeholder="Type something...">
+
+                    <button class="submit-btn" type="submit">Submit</button>
+
+                </div>
+            </div>
+        </form>
+
+        <!-- PROGRESS BAR -->
+        <div id="progress-box">
+            <div id="progress-bar"></div>
+        </div>
+
+        <!-- STATUS TEXT -->
+        <p id="status"></p>
+
+        <!-- RESULTS TABLE -->
+        <div id="results"></div>
+    </div>
+
+    <!-- ========================= -->
+    <!-- VIDEO PREVIEW MODAL -->
+    <!-- ========================= -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePreview()">×</span>
+
+            <video id="previewVideo" width="600" controls>
+                <source id="previewSource" src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
